@@ -1,6 +1,22 @@
 # NETVERSE 3D — Quán net online
 
-Game trình duyệt 3D với 500 máy tính, góc nhìn sau avatar, cộng đồng online, PC giả lập và phòng tranh. Nội dung yêu cầu nằm ở [update.md](update.md), [update2.md](update2.md) và [kế hoạch triển khai](docs/UPDATE_PLAN.md).
+Game trình duyệt 3D mô phỏng quán net với tối đa 500 máy theo cấu hình hiện tại, góc nhìn sau avatar, cộng đồng online, PC giả lập và phòng tranh. Đây là dự án thử nghiệm; chưa có bằng chứng kiểm tải ở mức 500 người chơi đồng thời. Nội dung yêu cầu nằm ở [update.md](update.md), [update2.md](update2.md) và [kế hoạch triển khai](docs/UPDATE_PLAN.md).
+
+**Duy trì bởi [NCKH-LongT](https://github.com/NCKH-LongT) · [truonglongkt2021](https://github.com/truonglongkt2021).** Mã nguồn được chia sẻ cho học tập và nghiên cứu phi thương mại theo [PolyForm Noncommercial 1.0.0](LICENSE).
+
+![Thế giới NETVERSE trên desktop](docs/screenshots/desktop-world.webp)
+
+## Tổng quan kỹ thuật
+
+| Thành phần | Vai trò |
+| --- | --- |
+| `apps/web` | Giao diện Next.js, thế giới 3D, PC và trang quản trị |
+| `apps/api` | Tài khoản, nội dung, admin và dữ liệu PostgreSQL |
+| `apps/game-server` | Phòng chơi và đồng bộ thời gian thực |
+| `apps/voice-server` | Báo hiệu voice chat WebRTC theo khoảng cách |
+| `compose.yaml` | Gateway, các dịch vụ, PostgreSQL và Redis |
+
+Cần Docker Compose để chạy nhanh theo hướng dẫn dưới đây. Các chức năng Gemini, YouTube và TURN chỉ có sau khi tự cấu hình dịch vụ tương ứng; không cần khóa API để trải nghiệm luồng cơ bản.
 
 ## Chạy bằng Docker local
 
@@ -44,3 +60,10 @@ Xem thêm [kiến trúc và giới hạn](docs/ARCHITECTURE.md), [giấy phép a
 [Hướng dẫn chơi có ảnh minh họa](tutorial.md) · [Kế hoạch tách dịch vụ](docs/SERVICE_ARCHITECTURE.md).
 
 Triển khai bằng Jenkins: xem [hướng dẫn tạo agent và cấu hình CI/CD](docs/JENKINS.md).
+
+
+## Giấy phép, asset và đóng góp
+
+Mã nguồn và tài liệu do nhóm sở hữu trong repository này được cấp theo [PolyForm Noncommercial 1.0.0](LICENSE) để xem, nghiên cứu, thử nghiệm, sửa đổi và chia sẻ trong phạm vi phi thương mại. Muốn sử dụng thương mại, liên hệ chủ sở hữu qua [GitHub](https://github.com/NCKH-LongT). Đây là mô hình *source available*, không phải mã nguồn mở theo định nghĩa OSI. Các thư viện, model 3D, font và asset của bên thứ ba có điều khoản riêng; xem [danh sách nguồn và quyền asset](docs/ASSET_LICENSES.md). Đặc biệt, không suy ra rằng giấy phép của mã nguồn cấp quyền phân phối lại các file GLTF của bên thứ ba.
+
+Có thể gửi issue/PR về lỗi, tài liệu hoặc trải nghiệm người chơi. Trước khi gửi, chạy `npm run lint && npm run typecheck && npm test && npm run build`. Không gửi `.env`, khóa API, dữ liệu người chơi hoặc asset chưa rõ quyền phân phối.
