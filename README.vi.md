@@ -1,5 +1,7 @@
 # NETVERSE 3D — Quán net online
 
+**Ngôn ngữ: [Tiếng Việt](README.vi.md) · [English](README.md)**
+
 Game trình duyệt 3D mô phỏng quán net với tối đa 500 máy theo cấu hình hiện tại, góc nhìn sau avatar, cộng đồng online, PC giả lập và phòng tranh. Đây là dự án thử nghiệm; chưa có bằng chứng kiểm tải ở mức 500 người chơi đồng thời. Nội dung yêu cầu nằm ở [update.md](update.md), [update2.md](update2.md) và [kế hoạch triển khai](docs/UPDATE_PLAN.md).
 
 **Duy trì bởi [NCKH-LongT](https://github.com/NCKH-LongT) · [truonglongkt2021](https://github.com/truonglongkt2021).** Mã nguồn được chia sẻ cho học tập và nghiên cứu phi thương mại theo [PolyForm Noncommercial 1.0.0](LICENSE).
